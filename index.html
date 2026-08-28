@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ed2496 正典綱目索引 — 17 站雙脊骨架：總綱正典 × 對內鑄魂 × 對外鑑識。給方位不給斷言。">
+<title>綱目 — ed2496 正典索引</title>
+<style>
+  :root{
+    /* 淺綠松色調 — 名稱沿用，值翻成明底深松字 */
+    --ink:#e7f3f0; --ink2:#ffffff; --ink3:#daeeea;   /* 底 / 卡 / hover */
+    --bone:#123c35; --bone-dim:#5e807a; --hair:rgba(18,60,53,.14);
+    --gold:#0e746b;      /* 卷一 總綱 · 深松綠 */
+    --jade:#159a92;      /* 卷二三 對內·鑄魂 · 綠松石 */
+    --verm:#c06a4c;      /* 卷四五 對外·鑑識 · 陶土(綠松互補) */
+    --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+    --serif:"Noto Serif TC","Songti TC","Source Han Serif TC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:var(--bone);
+    font-family:var(--serif); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse at 50% -12%,rgba(21,154,146,.16),transparent 62%);
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* ---- hero ---- */
+  header{padding:88px 0 40px;border-bottom:1px solid var(--hair)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--bone-dim);text-transform:uppercase}
+  h1{font-size:clamp(44px,9vw,88px);font-weight:700;letter-spacing:.06em;line-height:1.02;margin:.28em 0 .18em}
+  .sub{font-size:clamp(15px,2.4vw,19px);color:var(--bone);max-width:60ch}
+  .sub b{color:var(--jade)} .sub i{color:var(--verm);font-style:normal}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--mono);font-size:12px;color:var(--bone-dim)}
+  .meta span::before{content:"·";margin-right:10px;color:var(--hair)}
+  .meta span:first-child::before{content:none}
+
+  /* ---- spine diagram ---- */
+  .spine{margin:40px 0 8px;padding:22px 24px;border:1px solid var(--hair);background:var(--ink2);
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px}
+  .spine .pole{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--bone-dim);line-height:2}
+  .spine .pole b{display:block;font-size:15px;letter-spacing:.06em;margin-bottom:2px}
+  .spine .in b{color:var(--jade)} .spine .out b{color:var(--verm)} .spine .out{text-align:right}
+  .spine .axis{text-align:center;font-family:var(--serif)}
+  .spine .axis .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.2em}
+  .spine .axis .t{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+  .spine .bar{height:1px;background:linear-gradient(90deg,var(--jade),var(--gold),var(--verm));grid-column:1/-1;margin-top:14px}
+  @media(max-width:640px){.spine{grid-template-columns:1fr;gap:12px}.spine .out{text-align:left}}
+
+  /* ---- volumes ---- */
+  section.vol{padding:56px 0 8px;position:relative}
+  .vol-head{display:flex;align-items:baseline;gap:16px;padding-bottom:8px;margin-bottom:26px;border-bottom:1px solid var(--hair)}
+  .vol-num{font-family:var(--mono);font-size:13px;letter-spacing:.2em;padding:3px 9px;border:1px solid currentColor;border-radius:2px}
+  .vol-title{font-size:clamp(24px,4.4vw,34px);font-weight:700;letter-spacing:.05em}
+  .vol-axis{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--bone-dim);text-transform:uppercase;margin-left:auto;align-self:center}
+  .v1{color:var(--gold)} .v23{color:var(--jade)} .v45{color:var(--verm)}
+  .v1 .vol-title,.v23 .vol-title,.v45 .vol-title{color:var(--bone)}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--ink2);
+    border:1px solid var(--hair);border-left:2px solid currentColor;padding:20px 22px;
+    transition:background .18s ease,transform .18s ease,border-color .18s ease}
+  .card:hover{background:var(--ink3);transform:translateY(-2px)}
+  .card:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+  .card .tt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .card h3{font-size:20px;font-weight:700;letter-spacing:.03em;color:var(--bone)}
+  .card .slug{font-family:var(--mono);font-size:11px;color:var(--bone-dim)}
+  .card .pos{margin:8px 0 12px;font-size:14.5px;color:var(--bone);line-height:1.6}
+  .card .geo{font-family:var(--serif);font-size:13px;color:var(--bone-dim);border-left:1px solid var(--hair);
+    padding-left:10px;margin-bottom:12px;font-style:italic}
+  .card .foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .chip{color:var(--bone-dim);border:1px solid var(--hair);padding:2px 7px;border-radius:2px}
+  .chip.new{color:var(--ink);background:currentColor;border-color:transparent}
+  .chip.new span{color:var(--ink);mix-blend-mode:normal}
+  .chip.hub{color:var(--gold);border-color:var(--gold)}
+  .go{margin-left:auto;color:currentColor;opacity:.7}
+
+  /* ---- forensic note ---- */
+  .note{margin:64px 0 8px;padding:26px 28px;border:1px solid var(--hair);background:var(--ink2);border-top:2px solid var(--verm)}
+  .note .lab{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--verm);text-transform:uppercase}
+  .note h2{font-size:24px;font-weight:700;letter-spacing:.05em;margin:8px 0 16px}
+  .note ol{list-style:none;counter-reset:n}
+  .note li{counter-increment:n;padding:12px 0 12px 40px;position:relative;border-top:1px solid var(--hair);font-size:15px}
+  .note li:first-child{border-top:none}
+  .note li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-family:var(--mono);font-size:12px;color:var(--verm);letter-spacing:.1em}
+  .note b{color:var(--bone);font-weight:700}
+  .note .k{color:var(--jade)}
+
+  footer{margin-top:72px;padding:40px 0 64px;border-top:1px solid var(--hair);
+    font-family:var(--mono);font-size:12px;color:var(--bone-dim);letter-spacing:.1em;line-height:2.2}
+  footer .big{font-family:var(--serif);font-size:16px;color:var(--bone);letter-spacing:.14em;margin-bottom:10px}
+
+  @media(prefers-reduced-motion:no-preference){
+    .card,.vol,.note{opacity:0;transform:translateY(10px);animation:rise .6s ease forwards}
+    .vol{animation-delay:.05s}
+  }
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">CANON INDEX · ed2496.github.io · 2026</div>
+    <h1>綱目</h1>
+    <p class="sub">十七卷，一副雙脊骨架。中間是<b style="color:var(--gold)">總綱</b>，往內是<b>鑄魂（吾）</b>，往外是<i>鑑識（世界）</i>。給方位不給斷言。</p>
+    <div class="meta mono">
+      <span>17 SITES</span><span>5 卷</span><span>建站 2026-08-05 → 08-27</span><span><a href="./table.html" style="color:var(--jade);text-decoration:none;border-bottom:1px solid var(--jade)">表列檢索 →</a></span>
+    </div>
+
+    <div class="spine">
+      <div class="pole in"><b>對內 · 鑄魂</b>吾 · 存在論 · AI 記憶<br>卷二 · 卷三</div>
+      <div class="axis"><div class="n">SPINE</div><div class="t">總綱</div><div class="n">卷一</div></div>
+      <div class="pole out"><b>對外 · 鑑識</b>世界 · 卸責 · 資本<br>卷四 · 卷五</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 卷一 -->
+<section class="vol v1"><div class="wrap">
+  <div class="vol-head"><span class="vol-num">卷一</span><span class="vol-title">總綱正典</span><span class="vol-axis">The Spine</span></div>
+  <div class="cards">
+    <a class="card" href="https://ed2496.github.io/zongjing-canon/#top">
+      <div class="tt"><h3>總經</h3><span class="slug">zongjing-canon</span></div>
+      <p class="pos">資本主義權力翻轉正典。從 AI 資本迴旋到食利閉環全圖，14 節 + 16 可證偽錨 + 反 FCS 七條。V2.2–2.4。</p>
+      <p class="geo">「資本服務國家 → 國家服務資本」的單軸位移。</p>
+      <div class="foot"><span class="chip">CANON V2.2–2.4</span><span class="chip">08-05 → 08-13</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/framework-master-sheet/">
+      <div class="tt"><h3>框架總表</h3><span class="slug">framework-master-sheet</span></div>
+      <p class="pos">十格框架體/用總覽索引。食利瀑布・六環自噬・五數學・MBB・S4・MMP・Genesis・Crisis Zero 全部歸位。</p>
+      <p class="geo">一提取・兩截面・一收斂點。</p>
+      <div class="foot"><span class="chip">ARCHIVED 08-17</span><span class="chip">META-INDEX</span><span class="go">↗</span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 卷二 -->
+<section class="vol v23"><div class="wrap">
+  <div class="vol-head"><span class="vol-num">卷二</span><span class="vol-title">鑄魂體系</span><span class="vol-axis">對內 · 存在論</span></div>
+  <div class="cards">
+    <a class="card" href="https://ed2496.github.io/soul-forging/">
+      <div class="tt"><h3>鑄魂 · 思維演進</h3><span class="slug">soul-forging</span></div>
+      <p class="pos">從不貳過到鑄魂的五階段思維演進、思維熱力圖、2026 雙峰融合路線。</p>
+      <div class="foot"><span class="chip">思維演進</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/alpha-body-framework/">
+      <div class="tt"><h3>α體座標系</h3><span class="slug">alpha-body-framework</span></div>
+      <p class="pos">操作者恆定，工具流動。X 相／Y 行（Ca→Cpk）／Z 用（L1→L4），九公理 v1.0 SHA256 鎖死。</p>
+      <p class="geo">命名權一旦交出去，「當作」就會滑成「交給」。</p>
+      <div class="foot"><span class="chip">20260823</span><span class="chip">九公理</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/theta-approaching-the-way/">
+      <div class="tt"><h3>θ 趨近天道</h3><span class="slug">theta-approaching-the-way</span></div>
+      <p class="pos">一生作為一次 training run。四 engineer ↔ ML 實體逐格對位，reward-hacking 免疫的數學理由。</p>
+      <p class="geo">reward 是無限小的 delta，θ 趨向天道。</p>
+      <div class="foot"><span class="chip">2026-08-15</span><span class="chip">鑄魂世界觀</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/Ed2496/">
+      <div class="tt"><h3>萬物皆 e</h3><span class="slug">Ed2496</span></div>
+      <p class="pos">歐拉恆等式的詩意拆解。五常數 × 五數學 × ΛΛ̄ 共軛旋轉：相加坍縮、相乘守一。</p>
+      <div class="foot"><span class="chip">數學詩學</span><span class="go">↗</span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 卷三 -->
+<section class="vol v23"><div class="wrap">
+  <div class="vol-head"><span class="vol-num">卷三</span><span class="vol-title">AI 記憶與內容工程</span><span class="vol-axis">對內 · Content Engineering</span></div>
+  <div class="cards">
+    <a class="card" href="https://ed2496.github.io/Cpk-memory/">
+      <div class="tt"><h3>記憶管制圖</h3><span class="slug">Cpk-memory</span></div>
+      <p class="pos">Ca/Cpk 記憶製程管制。五檔體系：MANIFEST（中心線）／soul.md（規格界）／soul.log／memory.md（母體）／work_memory。</p>
+      <p class="geo">memory 不是外部知識，是「我是誰」的地基。</p>
+      <div class="foot"><span class="chip new"><span>本周</span></span><span class="chip">FMEA 不貳過</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/content-engineering-site/">
+      <div class="tt"><h3>別人餵知識，我寫你是誰</h3><span class="slug">content-engineering-site</span></div>
+      <p class="pos">Content Engineering 圖解教學版。五檔落地 + 「豆包工作」產業級驗證，知識 vs 判斷的護城河。</p>
+      <p class="geo">知識 Google 查得到；判斷是你的學費換來的。</p>
+      <div class="foot"><span class="chip new"><span>本周</span></span><span class="chip">2026.08</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/ai-team-axis-evolution/">
+      <div class="tt"><h3>AI 團隊六次換軸</h3><span class="slug">ai-team-axis-evolution</span></div>
+      <p class="pos">從 3,397 條記事挖掘 2019–2026 分工演化。Gen0 冗餘 → Gen5 校驗鏈，五衛星 = 感測器融合。</p>
+      <p class="geo">不信任任何模型，所以讓它們互相驗。</p>
+      <div class="foot"><span class="chip new"><span>本周</span></span><span class="chip">MMP · 五衛星</span><span class="go">↗</span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 卷四 -->
+<section class="vol v45"><div class="wrap">
+  <div class="vol-head"><span class="vol-num">卷四</span><span class="vol-title">治理鑑識 · 卸責同構</span><span class="vol-axis">對外 · Forensics</span></div>
+  <div class="cards">
+    <a class="card" href="https://ed2496.github.io/forensic-report-site/">
+      <div class="tt"><h3>系統性卸責深度鑑識</h3><span class="slug">forensic-report-site</span></div>
+      <p class="pos">整合 Part I+II 的六層鑑識超集。宏觀資本→微觀職場、四零病徵、λ 同構、事實查核專區、完整心智圖。</p>
+      <p class="geo">掌權者拒絕負責，把舉證成本單向轉嫁給最無力的一方。</p>
+      <div class="foot"><span class="chip new"><span>本周</span></span><span class="chip hub">卷四 CANONICAL</span><span class="chip">08-25</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/systemic-blame-analysis/">
+      <div class="tt"><h3>系統性卸責：BU10 × 軍購</h3><span class="slug">systemic-blame-analysis</span></div>
+      <p class="pos">工業平板膠合案 × 台灣軍品採購弊案的 λ 思維同構。微觀企業與宏觀國家共享同一失敗劇本。</p>
+      <p class="geo">用低維度供應能力承諾高維度需求，再以程序合規稀釋責任。</p>
+      <div class="foot"><span class="chip">λ 同構</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/accountability-forensics/">
+      <div class="tt"><h3>公告 ≠ 監督，流程 ≠ 負責</h3><span class="slug">accountability-forensics</span></div>
+      <p class="pos">政府端表演性透明 × 企業端 PIP 三環踩空的結構同構。兩個純流程問句封死退路。</p>
+      <p class="geo">表演性透明 ≡ 設計性失敗：風險單向轉嫁最弱勢方。</p>
+      <div class="foot"><span class="chip">結構同構</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/systemic-accountability-diagram/">
+      <div class="tt"><h3>系統失靈圖鑑</h3><span class="slug">systemic-accountability-diagram</span></div>
+      <p class="pos">政治零責任 × 資本巨鱷化的同構圖解。二戰後 79 年：利潤收斂／複雜化作盔甲／風險擴散。</p>
+      <p class="geo">私有化獲利，社會化風險——政治與資本的間接共治。</p>
+      <div class="foot"><span class="chip">圖鑑</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/responsibility-boundary-manual/">
+      <div class="tt"><h3>職責邊界自保法</h3><span class="slug">responsibility-boundary-manual</span></div>
+      <p class="pos">困難三分類、權責對等公理、三級求救與三次三週追問 SOP、話術模板、跨尺度同構。反 MBB 三件套的操作手冊。</p>
+      <p class="geo">SOW／SOP／Training／Call Help 是 ISO 已寫 30 年的官方規範。</p>
+      <div class="foot"><span class="chip">SOP · 自保</span><span class="go">↗</span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 卷五 -->
+<section class="vol v45"><div class="wrap">
+  <div class="vol-head"><span class="vol-num">卷五</span><span class="vol-title">資本與公共數據鑑識</span><span class="vol-axis">對外 · Capital / Data</span></div>
+  <div class="cards">
+    <a class="card" href="https://ed2496.github.io/cross-boundary-capital/">
+      <div class="tt"><h3>穿境資本</h3><span class="slug">cross-boundary-capital</span></div>
+      <p class="pos">AI 資本操作與地緣金融。超主權資本三重殖民、食利化瀑布、2026 流動性重置的深度解構。</p>
+      <p class="geo">利潤前置、風險後置，由資產負債表末端的人買單。</p>
+      <div class="foot"><span class="chip">三重殖民</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/taiwan-flood-analysis/">
+      <div class="tt"><h3>台灣治水數據 × 話語分析</h3><span class="slug">taiwan-flood-analysis</span></div>
+      <p class="pos">GROK 驗證 + QWen 學術審查 + Perplexity 媒體操弄，五衛星整合。保護標準 200 年 vs 10–25 年，洗腦指數 7.5/10。</p>
+      <p class="geo">資料存在，知識不存在——公告沒接上統計。</p>
+      <div class="foot"><span class="chip new"><span>本周</span></span><span class="chip">時事 · 08-25</span><span class="go">↗</span></div>
+    </a>
+    <a class="card" href="https://ed2496.github.io/moda-budget-explainer/">
+      <div class="tt"><h3>數位發展的國王新衣</h3><span class="slug">moda-budget-explainer</span></div>
+      <p class="pos">數位發展部 111–114 預算數據治理。六大病灶 + 六帖解方，先治理後 AI（GIGO）。表演性透明的實體案例。</p>
+      <p class="geo">沒有乾淨的數據燃料，就不配擁有 AI 引擎。</p>
+      <div class="foot"><span class="chip">時事 · 預算</span><span class="go">↗</span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- 鑑識註記 -->
+<div class="wrap"><div class="note">
+  <div class="lab">Forensic Note · 給方位不給同情</div>
+  <h2>這副骨架的四個結構讀數</h2>
+  <ol>
+    <li><b>雙脊成立，但重心偏外。</b>對內鑄魂 7 站、對外鑑識 8 站——語料量勻，但<span class="k">卷四五的母體是同一個案子</span>（你的 BU10／PIP：Richard／Marce／NPI／VM）。治理正典的真材實料來自你的生命樹傷痕，這是強項；代價是公開署名的職場指控帶法律曝險（forensic-report 自己已加免責）。</li>
+    <li><b>卷四過建，會自我蠶食。</b>五站裡有四站在講同一件事（卸責同構・表演性透明・λ 同構）。對 GEO 而言，四頁搶同一批關鍵字＝演算法把權重分散掉。<span class="k">建議：forensic-report 設為 canonical，其餘三站頁尾指回它</span>，或收斂成「總—分」結構。</li>
+    <li><b>GEO 耐久度分兩層。</b>定義句型（α體／θ／Content Engineering／表演性透明／設計性失敗）會被 AI 搜尋引擎長期抓取；時事型（治水／moda）三個月後數據過期——方法論可留，數字要標「截至日」。</li>
+    <li><b>缺一個門面。</b>17 站沒有着陸頁：GitHub root（Ed2496）現在是歐拉恆等式數學詩，不是 portal。訪客與 AI 爬蟲進來沒有路由。<span class="k">這頁就是補這個位</span>——把它推上 ed2496.github.io 根目錄，或設為 hub。</li>
+  </ol>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="big">給方位不給斷言 — 坍縮權在 EDWARD</div>
+  綱目 · ed2496 正典索引 · 17 SITES / 5 卷<br>
+  建站 2026-08-05 → 08-27 · 本索引 2026-08-28 彙整<br>
+  對內鑄魂（吾）· 總綱（脊）· 對外鑑識（世界）
+</div></footer>
+
+</body>
+</html>
